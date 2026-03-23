@@ -1,0 +1,841 @@
+<!DOCTYPE html>
+<html lang="ca-ES">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sol i Terra – Cafeteria · Alacant</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --creme: #F5EFE4;
+    --arena: #E8D9C0;
+    --terracota: #C4693A;
+    --marron: #6B3F28;
+    --oliva: #7A8C5E;
+    --text: #2C1A0E;
+    --text-soft: #7A6050;
+    --white: #FDFAF6;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--creme);
+    color: var(--text);
+    font-family: 'Lato', sans-serif;
+    font-weight: 300;
+    line-height: 1.7;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 18px 5%;
+    background: rgba(245,239,228,0.92);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--arena);
+  }
+  .logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    color: var(--marron);
+    letter-spacing: 0.5px;
+    text-decoration: none;
+  }
+  .logo span { color: var(--terracota); font-style: italic; }
+  nav ul { list-style: none; display: flex; gap: 32px; }
+  nav ul a {
+    text-decoration: none; color: var(--text-soft);
+    font-size: 0.82rem; letter-spacing: 1.5px; text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  nav ul a:hover { color: var(--terracota); }
+
+  /* ── HERO ── */
+  .hero {
+    height: 100vh; position: relative;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center; text-align: center;
+    overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background-image: url('https://images.pexels.com/photos/1307698/pexels-photo-1307698.jpeg?auto=compress&cs=tinysrgb&w=1800');
+    background-size: cover; background-position: center;
+    filter: brightness(0.45);
+  }
+  .hero-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(to bottom, rgba(44,26,14,0.2) 0%, rgba(44,26,14,0.55) 100%);
+  }
+  .hero-content { position: relative; z-index: 2; padding: 0 20px; }
+  .hero-tag {
+    display: inline-block;
+    font-size: 0.72rem; letter-spacing: 3px; text-transform: uppercase;
+    color: var(--arena); border: 1px solid rgba(232,217,192,0.5);
+    padding: 6px 18px; border-radius: 2px; margin-bottom: 22px;
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3rem, 8vw, 6rem);
+    color: var(--white); line-height: 1.05;
+    margin-bottom: 8px;
+  }
+  .hero h1 em { color: var(--terracota); font-style: italic; }
+  .hero-sub {
+    font-size: 1rem; color: var(--arena);
+    letter-spacing: 0.5px; margin-bottom: 42px;
+    font-weight: 300;
+  }
+  .hero-btns { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+  .btn {
+    display: inline-block; padding: 13px 30px;
+    font-size: 0.78rem; letter-spacing: 2px; text-transform: uppercase;
+    text-decoration: none; border-radius: 2px; transition: all 0.25s; cursor: pointer;
+    font-family: 'Lato', sans-serif; border: none;
+  }
+  .btn-primary { background: var(--terracota); color: var(--white); }
+  .btn-primary:hover { background: var(--marron); }
+  .btn-outline { border: 1px solid var(--arena); color: var(--arena); background: transparent; }
+  .btn-outline:hover { background: var(--arena); color: var(--text); }
+  .scroll-hint {
+    position: absolute; bottom: 32px; left: 50%;
+    transform: translateX(-50%);
+    color: rgba(245,239,228,0.5); font-size: 0.7rem;
+    letter-spacing: 2px; text-transform: uppercase;
+    display: flex; flex-direction: column; align-items: center; gap: 8px;
+  }
+  .scroll-hint::after {
+    content: '';
+    width: 1px; height: 48px;
+    background: rgba(245,239,228,0.3);
+    animation: scrollLine 1.8s ease-in-out infinite;
+  }
+  @keyframes scrollLine { 0%,100%{opacity:0;transform:scaleY(0) translateY(-10px)} 50%{opacity:1;transform:scaleY(1) translateY(0)} }
+
+  /* ── SECTIONS ── */
+  section { padding: 90px 5%; }
+  .section-tag {
+    font-size: 0.68rem; letter-spacing: 3px; text-transform: uppercase;
+    color: var(--terracota); margin-bottom: 10px;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+    color: var(--marron); margin-bottom: 18px; line-height: 1.2;
+  }
+  .section-lead { font-size: 1rem; color: var(--text-soft); max-width: 520px; }
+  .divider {
+    width: 48px; height: 2px; background: var(--terracota);
+    margin: 22px 0;
+  }
+
+  /* ── SOBRE NOSALTRES ── */
+  #nosaltres {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 70px;
+    align-items: center; background: var(--white);
+  }
+  .about-imgs { position: relative; height: 480px; }
+  .about-imgs img {
+    position: absolute; border-radius: 3px;
+    object-fit: cover;
+    box-shadow: 0 8px 32px rgba(44,26,14,0.15);
+  }
+  .about-imgs img:first-child {
+    width: 70%; height: 75%; top: 0; left: 0;
+  }
+  .about-imgs img:last-child {
+    width: 55%; height: 60%; bottom: 0; right: 0;
+    border: 4px solid var(--white);
+  }
+  .about-badge {
+    position: absolute; bottom: 90px; left: -20px; z-index: 2;
+    background: var(--terracota); color: var(--white);
+    padding: 18px 22px; border-radius: 3px;
+    font-family: 'Playfair Display', serif;
+    text-align: center; box-shadow: 0 6px 20px rgba(196,105,58,0.35);
+  }
+  .about-badge strong { display: block; font-size: 2rem; line-height: 1; }
+  .about-badge span { font-size: 0.7rem; letter-spacing: 1px; opacity: 0.9; }
+  .about-text p { color: var(--text-soft); margin-bottom: 16px; }
+  .features {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 32px;
+  }
+  .feat {
+    background: var(--creme); padding: 18px 20px; border-radius: 3px;
+    border-left: 3px solid var(--terracota);
+  }
+  .feat strong { display: block; font-size: 0.85rem; color: var(--marron); margin-bottom: 4px; }
+  .feat span { font-size: 0.82rem; color: var(--text-soft); }
+
+  /* ── CARTA ── */
+  #carta { background: var(--creme); }
+  .carta-header { text-align: center; margin-bottom: 60px; }
+  .carta-header .section-lead { margin: 0 auto; }
+  .carta-header .divider { margin: 22px auto; }
+
+  .carta-tabs {
+    display: flex; justify-content: center; gap: 8px;
+    flex-wrap: wrap; margin-bottom: 48px;
+  }
+  .tab {
+    padding: 8px 22px; border-radius: 2px; cursor: pointer;
+    font-size: 0.75rem; letter-spacing: 1.5px; text-transform: uppercase;
+    border: 1px solid var(--arena); background: transparent;
+    color: var(--text-soft); transition: all 0.2s; font-family: 'Lato', sans-serif;
+  }
+  .tab.active, .tab:hover { background: var(--terracota); color: var(--white); border-color: var(--terracota); }
+
+  .carta-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 28px;
+  }
+  .plat-card {
+    background: var(--white); border-radius: 4px;
+    overflow: hidden;
+    box-shadow: 0 2px 12px rgba(44,26,14,0.07);
+    transition: transform 0.25s, box-shadow 0.25s;
+  }
+  .plat-card:hover { transform: translateY(-4px); box-shadow: 0 10px 30px rgba(44,26,14,0.13); }
+  .plat-img { width: 100%; height: 180px; object-fit: cover; display: block; }
+  .plat-body { padding: 20px 22px; }
+  .plat-body h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem; color: var(--marron); margin-bottom: 6px;
+  }
+  .plat-body p { font-size: 0.83rem; color: var(--text-soft); margin-bottom: 14px; }
+  .plat-footer { display: flex; align-items: center; justify-content: space-between; }
+  .plat-price {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem; color: var(--terracota);
+  }
+  .tag-plat {
+    font-size: 0.65rem; letter-spacing: 1.5px; text-transform: uppercase;
+    background: var(--creme); color: var(--text-soft);
+    padding: 3px 10px; border-radius: 2px;
+  }
+
+  /* ── GALERÍA ── */
+  #galeria { background: var(--marron); padding: 70px 5%; }
+  .galeria-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem; color: var(--white); text-align: center;
+    margin-bottom: 40px;
+  }
+  .galeria-title span { color: var(--terracota); font-style: italic; }
+  .gal-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: 200px 200px;
+    gap: 10px;
+  }
+  .gal-item { overflow: hidden; border-radius: 3px; }
+  .gal-item:first-child { grid-column: span 2; grid-row: span 2; }
+  .gal-item img {
+    width: 100%; height: 100%; object-fit: cover;
+    transition: transform 0.5s;
+    display: block;
+  }
+  .gal-item:hover img { transform: scale(1.05); }
+
+  /* ── RESERVES I COMANDES ── */
+  #reserves {
+    background: var(--white);
+    display: grid; grid-template-columns: 1fr 1fr; gap: 60px;
+    align-items: start;
+  }
+  .form-block h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem; color: var(--marron); margin-bottom: 6px;
+  }
+  .form-block .sub { font-size: 0.88rem; color: var(--text-soft); margin-bottom: 28px; }
+  .form-group { margin-bottom: 18px; }
+  .form-group label {
+    display: block; font-size: 0.72rem; letter-spacing: 1.5px;
+    text-transform: uppercase; color: var(--text-soft); margin-bottom: 7px;
+  }
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    width: 100%; padding: 12px 14px;
+    border: 1px solid var(--arena); border-radius: 2px;
+    background: var(--creme); color: var(--text);
+    font-family: 'Lato', sans-serif; font-size: 0.9rem;
+    outline: none; transition: border-color 0.2s;
+    -webkit-appearance: none;
+  }
+  .form-group input:focus,
+  .form-group select:focus,
+  .form-group textarea:focus { border-color: var(--terracota); }
+  .form-group textarea { resize: vertical; min-height: 90px; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .btn-form {
+    width: 100%; padding: 14px;
+    background: var(--terracota); color: var(--white);
+    border: none; border-radius: 2px; cursor: pointer;
+    font-size: 0.78rem; letter-spacing: 2px; text-transform: uppercase;
+    font-family: 'Lato', sans-serif; transition: background 0.2s;
+    margin-top: 6px;
+  }
+  .btn-form:hover { background: var(--marron); }
+  .form-separator {
+    height: 1px; background: var(--arena); margin: 40px 0;
+  }
+
+  /* ── WHATSAPP FLOAT ── */
+  .wa-float {
+    position: fixed; bottom: 28px; right: 28px; z-index: 200;
+    background: #25D366; color: white;
+    width: 58px; height: 58px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 4px 20px rgba(37,211,102,0.45);
+    text-decoration: none; transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .wa-float:hover { transform: scale(1.1); box-shadow: 0 8px 28px rgba(37,211,102,0.55); }
+  .wa-float svg { width: 28px; height: 28px; fill: white; }
+  .wa-tooltip {
+    position: fixed; bottom: 42px; right: 100px; z-index: 200;
+    background: var(--marron); color: var(--white);
+    padding: 8px 14px; border-radius: 3px; font-size: 0.82rem;
+    white-space: nowrap; pointer-events: none;
+    opacity: 0; transition: opacity 0.2s;
+  }
+  .wa-float:hover ~ .wa-tooltip { opacity: 1; }
+
+  /* ── HORARI & CONTACTE ── */
+  #contacte {
+    background: var(--creme);
+    display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 50px;
+  }
+  .contact-block h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem; color: var(--marron); margin-bottom: 18px;
+    padding-bottom: 12px; border-bottom: 2px solid var(--terracota);
+    display: inline-block;
+  }
+  .horari-row {
+    display: flex; justify-content: space-between;
+    padding: 8px 0; border-bottom: 1px solid var(--arena);
+    font-size: 0.88rem;
+  }
+  .horari-row .day { color: var(--text-soft); }
+  .horari-row .time { color: var(--marron); font-weight: 400; }
+  .horari-row.tancat .time { color: var(--terracota); }
+  .contact-info p {
+    font-size: 0.88rem; color: var(--text-soft);
+    margin-bottom: 12px; display: flex; align-items: flex-start; gap: 10px;
+  }
+  .contact-info .icon {
+    color: var(--terracota); margin-top: 2px; flex-shrink: 0;
+  }
+  .map-wrap {
+    grid-column: span 2; border-radius: 4px; overflow: hidden;
+    height: 260px; box-shadow: 0 4px 20px rgba(44,26,14,0.1);
+  }
+  .map-wrap iframe { width: 100%; height: 100%; border: none; display: block; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--marron); color: var(--arena);
+    padding: 48px 5%; text-align: center;
+  }
+  footer .logo-footer {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem; color: var(--white); margin-bottom: 12px;
+    display: block;
+  }
+  footer .logo-footer span { color: var(--terracota); font-style: italic; }
+  footer p { font-size: 0.82rem; opacity: 0.6; margin-bottom: 6px; }
+  footer .footer-links { display: flex; justify-content: center; gap: 28px; margin: 20px 0; }
+  footer .footer-links a {
+    color: var(--arena); text-decoration: none; font-size: 0.78rem;
+    letter-spacing: 1px; opacity: 0.7; transition: opacity 0.2s;
+  }
+  footer .footer-links a:hover { opacity: 1; }
+
+  /* ── TOAST ── */
+  .toast {
+    position: fixed; bottom: 100px; left: 50%;
+    transform: translateX(-50%) translateY(20px);
+    background: var(--oliva); color: white;
+    padding: 14px 28px; border-radius: 3px;
+    font-size: 0.88rem; opacity: 0; transition: all 0.4s;
+    pointer-events: none; z-index: 300; white-space: nowrap;
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  /* ── RESPONSIVE ── */
+  @media(max-width: 900px) {
+    #nosaltres { grid-template-columns: 1fr; }
+    .about-imgs { height: 320px; margin-bottom: 20px; }
+    #reserves { grid-template-columns: 1fr; }
+    #contacte { grid-template-columns: 1fr; }
+    .map-wrap { grid-column: span 1; }
+    .gal-grid { grid-template-columns: 1fr 1fr; grid-template-rows: auto; }
+    .gal-item:first-child { grid-column: span 2; grid-row: span 1; height: 200px; }
+    nav ul { display: none; }
+  }
+
+  /* ── ANIMATIONS ── */
+  .fade-in {
+    opacity: 0; transform: translateY(24px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .fade-in.visible { opacity: 1; transform: translateY(0); }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="logo">Sol <span>&</span> Terra</a>
+  <ul>
+    <li><a href="#nosaltres">Nosaltres</a></li>
+    <li><a href="#carta">Carta</a></li>
+    <li><a href="#galeria">Galeria</a></li>
+    <li><a href="#reserves">Reserves</a></li>
+    <li><a href="#contacte">Contacte</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <div class="hero-tag">Cafeteria · Alacant · Des de 2008</div>
+    <h1>Sol <em>&</em> Terra</h1>
+    <p class="hero-sub">Cuina de mercat, ambient de barri, sabors de tota la vida</p>
+    <div class="hero-btns">
+      <a href="#reserves" class="btn btn-primary">Reserva taula</a>
+      <a href="#carta" class="btn btn-outline">Veure la carta</a>
+    </div>
+  </div>
+  <div class="scroll-hint">Descobrix</div>
+</section>
+
+<!-- SOBRE NOSALTRES -->
+<section id="nosaltres">
+  <div class="about-imgs fade-in">
+    <img src="https://images.pexels.com/photos/262978/pexels-photo-262978.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Interior cafeteria">
+    <img src="https://images.pexels.com/photos/1579739/pexels-photo-1579739.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Detall del local">
+    <div class="about-badge">
+      <strong>+16</strong>
+      <span>anys al barri</span>
+    </div>
+  </div>
+  <div class="about-text fade-in">
+    <p class="section-tag">La nostra història</p>
+    <h2 class="section-title">Un racó de casa<br>al cor d'Alacant</h2>
+    <div class="divider"></div>
+    <p>El Sol i Terra va nàixer el 2008 amb una idea senzilla: oferir cuina honesta, de producte fresc de mercat, en un ambient on et trobes còmode des del primer moment.</p>
+    <p>Estem al carrer de Jorge Juan, al barri de l'Ensanche, i els nostres veïns porten anys convertint-nos en el seu segon menjador. Benvingut al nostre.</p>
+    <div class="features">
+      <div class="feat">
+        <strong>🌿 Producte fresc</strong>
+        <span>Mercat Central cada dia</span>
+      </div>
+      <div class="feat">
+        <strong>☕ Cafè de qualitat</strong>
+        <span>Torrat artesanal de Múrcia</span>
+      </div>
+      <div class="feat">
+        <strong>🍷 Selecció de vins</strong>
+        <span>DO Alacant i Utiel-Requena</span>
+      </div>
+      <div class="feat">
+        <strong>🐾 Pet-friendly</strong>
+        <span>Terrassa adaptada</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CARTA -->
+<section id="carta">
+  <div class="carta-header fade-in">
+    <p class="section-tag">El nostre menú</p>
+    <h2 class="section-title">La Carta</h2>
+    <div class="divider"></div>
+    <p class="section-lead">Cuina mediterrània de tota la vida, elaborada amb productes locals i molt d'amor.</p>
+  </div>
+
+  <div class="carta-tabs">
+    <button class="tab active" onclick="filterCarta('tots')">Tots</button>
+    <button class="tab" onclick="filterCarta('tapes')">Tapes</button>
+    <button class="tab" onclick="filterCarta('principals')">Principals</button>
+    <button class="tab" onclick="filterCarta('postres')">Postres</button>
+    <button class="tab" onclick="filterCarta('begudes')">Begudes</button>
+  </div>
+
+  <div class="carta-grid" id="cartaGrid">
+
+    <div class="plat-card fade-in" data-cat="tapes">
+      <img class="plat-img" src="https://images.pexels.com/photos/5718025/pexels-photo-5718025.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Croquetes de l'àvia">
+      <div class="plat-body">
+        <h3>Croquetes de l'àvia</h3>
+        <p>Croquetes casolanes de pernil ibèric i beixamel cremosa. La recepta de tota la vida, sense canvis.</p>
+        <div class="plat-footer">
+          <span class="plat-price">7,50 €</span>
+          <span class="tag-plat">Tapa</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="plat-card fade-in" data-cat="tapes">
+      <img class="plat-img" src="https://images.pexels.com/photos/1583884/pexels-photo-1583884.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Patates braves">
+      <div class="plat-body">
+        <h3>Patates braves de la casa</h3>
+        <p>Patates fregides amb salsa brava i allioli, la combinació clàssica que mai falla.</p>
+        <div class="plat-footer">
+          <span class="plat-price">6,00 €</span>
+          <span class="tag-plat">Tapa</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="plat-card fade-in" data-cat="tapes">
+      <img class="plat-img" src="https://images.pexels.com/photos/1640777/pexels-photo-1640777.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Pà amb tomaca">
+      <div class="plat-body">
+        <h3>Pà amb tomaca i embotits</h3>
+        <p>Pa de massa mare torrat, tomaca de la terra, oli verge extra i una selecció d'embotits artesanals.</p>
+        <div class="plat-footer">
+          <span class="plat-price">8,50 €</span>
+          <span class="tag-plat">Tapa</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="plat-card fade-in" data-cat="principals">
+      <img class="plat-img" src="https://images.pexels.com/photos/5718025/pexels-photo-5718025.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Arròs a banda">
+      <div class="plat-body">
+        <h3>Arròs a banda</h3>
+        <p>L'arròs alacantí per excel·lència. Cuit en brou de peix fresc de la llotja, servit amb allioli de la casa.</p>
+        <div class="plat-footer">
+          <span class="plat-price">14,50 €</span>
+          <span class="tag-plat">Principal</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="plat-card fade-in" data-cat="principals">
+      <img class="plat-img" src="https://images.pexels.com/photos/3296279/pexels-photo-3296279.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Fideuà de marisc">
+      <div class="plat-body">
+        <h3>Fideuà de marisc</h3>
+        <p>Fideus fins amb calamar, gamba roja d'Alacant i musclos frescos. Un plat que sap a mar.</p>
+        <div class="plat-footer">
+          <span class="plat-price">15,00 €</span>
+          <span class="tag-plat">Principal</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="plat-card fade-in" data-cat="principals">
+      <img class="plat-img" src="https://images.pexels.com/photos/2338407/pexels-photo-2338407.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Pollastre al forn">
+      <div class="plat-body">
+        <h3>Pollastre al forn amb herbes</h3>
+        <p>Pollastre de corral rostit lentament amb farigola, romaní i llimona, acompanyat de patates al forn.</p>
+        <div class="plat-footer">
+          <span class="plat-price">13,00 €</span>
+          <span class="tag-plat">Principal</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="plat-card fade-in" data-cat="principals">
+      <img class="plat-img" src="https://images.pexels.com/photos/1639557/pexels-photo-1639557.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Hamburguesa artesana">
+      <div class="plat-body">
+        <h3>Hamburguesa artesana Sol i Terra</h3>
+        <p>Carn de vedella local, pa brioche casolà, formatge mahonès, ceba caramel·litzada i salsa de la casa.</p>
+        <div class="plat-footer">
+          <span class="plat-price">12,50 €</span>
+          <span class="tag-plat">Principal</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="plat-card fade-in" data-cat="postres">
+      <img class="plat-img" src="https://images.pexels.com/photos/3026804/pexels-photo-3026804.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Crema catalana">
+      <div class="plat-body">
+        <h3>Crema catalana</h3>
+        <p>La clàssica crema amb sucre cremat al moment. Recepta tradicional amb vainilla i llimona.</p>
+        <div class="plat-footer">
+          <span class="plat-price">5,50 €</span>
+          <span class="tag-plat">Postre</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="plat-card fade-in" data-cat="postres">
+      <img class="plat-img" src="https://images.pexels.com/photos/1126359/pexels-photo-1126359.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Tarta de llimona">
+      <div class="plat-body">
+        <h3>Tarta de llimona de la casa</h3>
+        <p>Tarta casolana de llimona amb base cruixent de galeta i merengue tostat al moment.</p>
+        <div class="plat-footer">
+          <span class="plat-price">5,00 €</span>
+          <span class="tag-plat">Postre</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="plat-card fade-in" data-cat="begudes">
+      <img class="plat-img" src="https://images.pexels.com/photos/312418/pexels-photo-312418.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Cafè amb llet">
+      <div class="plat-body">
+        <h3>Cafè amb llet especial</h3>
+        <p>Cafè de torrat artesanal amb llet sencera escumada. Servit en tassa gran de terrissa.</p>
+        <div class="plat-footer">
+          <span class="plat-price">2,20 €</span>
+          <span class="tag-plat">Beguda</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- GALERIA -->
+<section id="galeria">
+  <h2 class="galeria-title">Un tros del nostre <span>ambient</span></h2>
+  <div class="gal-grid">
+    <div class="gal-item">
+      <img src="https://images.pexels.com/photos/67468/pexels-photo-67468.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Interior">
+    </div>
+    <div class="gal-item">
+      <img src="https://images.pexels.com/photos/1307698/pexels-photo-1307698.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Cafè">
+    </div>
+    <div class="gal-item">
+      <img src="https://images.pexels.com/photos/262978/pexels-photo-262978.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Plats">
+    </div>
+    <div class="gal-item">
+      <img src="https://images.pexels.com/photos/1579739/pexels-photo-1579739.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Terrassa">
+    </div>
+    <div class="gal-item">
+      <img src="https://images.pexels.com/photos/1640777/pexels-photo-1640777.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Menjar">
+    </div>
+  </div>
+</section>
+
+<!-- RESERVES I COMANDES -->
+<section id="reserves">
+  <!-- Reserva de taula -->
+  <div class="form-block fade-in">
+    <div class="section-tag">Reserva de taula</div>
+    <h2>Reserva la teua taula</h2>
+    <p class="sub">Reserva en menys d'un minut. Et confirmarem per WhatsApp o telèfon.</p>
+    <div class="form-group">
+      <label>Nom i cognoms</label>
+      <input type="text" placeholder="María García López">
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label>Telèfon</label>
+        <input type="tel" placeholder="+34 666 123 456">
+      </div>
+      <div class="form-group">
+        <label>Persones</label>
+        <select>
+          <option>1 persona</option>
+          <option>2 persones</option>
+          <option selected>3-4 persones</option>
+          <option>5-6 persones</option>
+          <option>Grup (7+)</option>
+        </select>
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label>Data</label>
+        <input type="date">
+      </div>
+      <div class="form-group">
+        <label>Hora</label>
+        <select>
+          <option>13:00</option>
+          <option>13:30</option>
+          <option>14:00</option>
+          <option>14:30</option>
+          <option>20:30</option>
+          <option>21:00</option>
+          <option>21:30</option>
+          <option>22:00</option>
+        </select>
+      </div>
+    </div>
+    <div class="form-group">
+      <label>Notes o al·lèrgies</label>
+      <textarea placeholder="Cadira alta per a bebé, al·lèrgia als fruits secs..."></textarea>
+    </div>
+    <button class="btn-form" onclick="showToast('Reserva enviada! Et contactarem prompte ✓')">Confirmar reserva</button>
+  </div>
+
+  <!-- Comanda a domicili -->
+  <div class="form-block fade-in">
+    <div class="section-tag">Comanda a domicili</div>
+    <h2>Menjar a casa</h2>
+    <p class="sub">Portem la nostra cuina fins a la teua porta. Radi màxim 5 km. Temps estimat: 30-45 min.</p>
+    <div class="form-group">
+      <label>Nom</label>
+      <input type="text" placeholder="Carlos Martínez">
+    </div>
+    <div class="form-group">
+      <label>Adreça de lliurament</label>
+      <input type="text" placeholder="Carrer, número, pis, porta">
+    </div>
+    <div class="form-group">
+      <label>Telèfon de contacte</label>
+      <input type="tel" placeholder="+34 666 123 456">
+    </div>
+    <div class="form-group">
+      <label>Hora de lliurament</label>
+      <select>
+        <option>El més aviat possible</option>
+        <option>En 30 minuts</option>
+        <option>En 1 hora</option>
+        <option>A una hora concreta</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label>Comanda</label>
+      <textarea placeholder="Escriu ací els plats que vols demanar (noms i quantitats)..." style="min-height:110px"></textarea>
+    </div>
+    <div class="form-group">
+      <label>Forma de pagament</label>
+      <select>
+        <option>Efectiu a la porta</option>
+        <option>Targeta al repartidor</option>
+        <option>Bizum (965 43 21 87)</option>
+      </select>
+    </div>
+    <button class="btn-form" onclick="showToast('Comanda rebuda! Et trucarem per confirmar ✓')">Fer la comanda</button>
+
+    <div class="form-separator"></div>
+
+    <p style="font-size:0.85rem;color:var(--text-soft);margin-bottom:14px;">
+      ¿Prefereixes demanar per WhatsApp? Escriu-nos directament i t'atenem al moment.
+    </p>
+    <a href="https://wa.me/34965432187?text=Hola!%20Vull%20fer%20una%20comanda%20a%20domicili" 
+       target="_blank" class="btn btn-primary" 
+       style="display:inline-flex;align-items:center;gap:10px;text-decoration:none;font-size:0.82rem;letter-spacing:1.5px;">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      Demanar per WhatsApp
+    </a>
+  </div>
+</section>
+
+<!-- HORARI & CONTACTE -->
+<section id="contacte">
+  <div class="contact-block fade-in">
+    <h3>Horari</h3>
+    <div class="horari-row"><span class="day">Dilluns</span><span class="time">8:00 – 16:00</span></div>
+    <div class="horari-row"><span class="day">Dimarts</span><span class="time">8:00 – 16:00</span></div>
+    <div class="horari-row"><span class="day">Dimecres</span><span class="time">8:00 – 16:00</span></div>
+    <div class="horari-row"><span class="day">Dijous</span><span class="time">8:00 – 23:00</span></div>
+    <div class="horari-row"><span class="day">Divendres</span><span class="time">8:00 – 23:30</span></div>
+    <div class="horari-row"><span class="day">Dissabte</span><span class="time">9:00 – 23:30</span></div>
+    <div class="horari-row tancat"><span class="day">Diumenge</span><span class="time">Tancat</span></div>
+    <p style="font-size:0.78rem;color:var(--text-soft);margin-top:14px;">
+      🍽️ Cuina fins a 30 min abans del tancament
+    </p>
+  </div>
+
+  <div class="contact-block fade-in">
+    <h3>Contacte</h3>
+    <div class="contact-info">
+      <p><span class="icon">📍</span> Carrer de Jorge Juan, 24<br>03001 Alacant (Alicante)</p>
+      <p><span class="icon">📞</span> <a href="tel:+34965432187" style="color:inherit;text-decoration:none;">965 43 21 87</a></p>
+      <p><span class="icon">📱</span> <a href="https://wa.me/34965432187" target="_blank" style="color:var(--terracota);text-decoration:none;">WhatsApp: 965 43 21 87</a></p>
+      <p><span class="icon">✉️</span> <a href="mailto:hola@soliiterra.es" style="color:inherit;text-decoration:none;">hola@soliitera.es</a></p>
+      <p><span class="icon">🅿️</span> Pàrquing públic a 200 m (c/ Castaños)</p>
+    </div>
+    <a href="https://wa.me/34965432187?text=Hola!%20Vull%20fer%20una%20reserva" 
+       target="_blank" 
+       class="btn btn-primary" 
+       style="display:inline-flex;align-items:center;gap:8px;margin-top:20px;text-decoration:none;font-size:0.75rem;">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      Escriu-nos ara
+    </a>
+  </div>
+
+  <div class="map-wrap fade-in" style="grid-column: span 1;">
+    <iframe
+      src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3149.234890123456!2d-0.4810!3d38.3452!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xd6235cbaa6a800d%3A0x7d1a06c6e0de5f35!2sCalle%20de%20Jorge%20Juan%2C%2024%2C%2003001%20Alicante!5e0!3m2!1sca!2ses!4v1710000000000!5m2!1sca!2ses"
+      allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+      title="Sol i Terra - Mapa">
+    </iframe>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span class="logo-footer">Sol <span>&</span> Terra</span>
+  <p>Carrer de Jorge Juan, 24 · 03001 Alacant · Tel. 965 43 21 87</p>
+  <p style="margin-top:4px">Cuina de mercat · Ambient de barri · Des de 2008</p>
+  <div class="footer-links">
+    <a href="#nosaltres">Nosaltres</a>
+    <a href="#carta">Carta</a>
+    <a href="#reserves">Reserves</a>
+    <a href="#contacte">Contacte</a>
+    <a href="#">Política de privacitat</a>
+  </div>
+  <p style="margin-top:8px">© 2024 Sol i Terra. Tots els drets reservats.</p>
+</footer>
+
+<!-- WHATSAPP FLOAT -->
+<a class="wa-float" href="https://wa.me/34965432187?text=Hola!%20Vull%20fer%20una%20consulta" target="_blank" aria-label="WhatsApp">
+  <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+  </svg>
+</a>
+<div class="wa-tooltip">Escriu-nos per WhatsApp</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+  // Tabs carta
+  function filterCarta(cat) {
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    event.target.classList.add('active');
+    document.querySelectorAll('.plat-card').forEach(card => {
+      if (cat === 'tots' || card.dataset.cat === cat) {
+        card.style.display = '';
+      } else {
+        card.style.display = 'none';
+      }
+    });
+  }
+
+  // Toast
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 3500);
+  }
+
+  // Fade in on scroll
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+  // Set min date for reservation
+  const dateInput = document.querySelector('input[type="date"]');
+  if (dateInput) {
+    const today = new Date().toISOString().split('T')[0];
+    dateInput.min = today;
+    dateInput.value = today;
+  }
+</script>
+
+</body>
+</html>
